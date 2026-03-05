@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishabh Dhenkawat — Senior Generative AI / LLM Engineer</title>
+<meta name="description" content="Portfolio of Rishabh Dhenkawat — Founding Engineer building production-grade multimodal AI systems, LLM pipelines, and edge-deployed intelligent devices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-primary:#0a0a0f;
+  --bg-secondary:#12121a;
+  --bg-tertiary:#1a1a2e;
+  --bg-card:rgba(22,22,38,0.6);
+  --text-primary:#e8e8ed;
+  --text-secondary:#a0a0b8;
+  --text-muted:#6b6b80;
+  --accent-cyan:#00d4ff;
+  --accent-purple:#8b5cf6;
+  --accent-blue:#3b82f6;
+  --accent-green:#10b981;
+  --accent-orange:#f59e0b;
+  --gradient-primary:linear-gradient(135deg,#00d4ff,#8b5cf6);
+  --gradient-hero:linear-gradient(135deg,#00d4ff 0%,#8b5cf6 50%,#3b82f6 100%);
+  --border-subtle:rgba(255,255,255,0.06);
+  --border-hover:rgba(0,212,255,0.3);
+  --glass:rgba(255,255,255,0.03);
+  --shadow-card:0 4px 30px rgba(0,0,0,0.4);
+  --radius:12px;
+  --radius-lg:20px;
+  --font-sans:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent-cyan);text-decoration:none;transition:color .2s}
+a:hover{color:#fff}
+
+/* ========== NAVIGATION ========== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1rem 2rem;
+  background:rgba(10,10,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-subtle);
+  transition:all .3s;
+}
+.nav.scrolled{background:rgba(10,10,15,0.95);padding:.75rem 2rem}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:var(--font-mono);font-weight:600;font-size:1.1rem;
+  background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-.5px;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--text-secondary);font-size:.875rem;font-weight:500;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:var(--gradient-primary);transition:width .3s;border-radius:1px;
+}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-links a:hover::after{width:100%}
+.nav-toggle{display:none;background:none;border:none;color:var(--text-primary);cursor:pointer;padding:.5rem}
+.nav-toggle svg{width:24px;height:24px}
+
+/* ========== HERO ========== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:6rem 2rem 4rem;
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-glow{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  filter:blur(120px);opacity:.15;pointer-events:none;
+}
+.hero-glow-1{top:-200px;right:-100px;background:#8b5cf6}
+.hero-glow-2{bottom:-200px;left:-100px;background:#00d4ff}
+.hero-content{position:relative;z-index:1;max-width:900px;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.5rem 1.25rem;border-radius:50px;
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  font-size:.8rem;font-weight:500;color:var(--accent-cyan);
+  margin-bottom:2rem;
+}
+.hero-badge .pulse{
+  width:8px;height:8px;border-radius:50%;background:var(--accent-green);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-name{
+  font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;
+  line-height:1.1;letter-spacing:-2px;margin-bottom:1rem;
+}
+.hero-name .gradient{
+  background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-title{
+  font-family:var(--font-mono);font-size:clamp(1rem,2.5vw,1.35rem);
+  color:var(--text-secondary);margin-bottom:1.5rem;
+  min-height:2rem;
+}
+.hero-title .cursor{
+  display:inline-block;width:2px;height:1.2em;background:var(--accent-cyan);
+  vertical-align:text-bottom;animation:blink .8s infinite;margin-left:2px;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{
+  font-size:1.05rem;color:var(--text-secondary);max-width:650px;margin:0 auto 2.5rem;
+  line-height:1.8;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 2rem;border-radius:50px;font-size:.9rem;font-weight:600;
+  transition:all .3s;cursor:pointer;border:none;
+}
+.btn-primary{
+  background:var(--gradient-primary);color:#fff;
+  box-shadow:0 4px 25px rgba(0,212,255,0.25);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 35px rgba(0,212,255,0.35);color:#fff}
+.btn-outline{
+  background:transparent;color:var(--text-primary);
+  border:1px solid var(--border-hover);
+}
+.btn-outline:hover{background:rgba(0,212,255,0.08);border-color:var(--accent-cyan);color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  display:flex;justify-content:center;gap:3rem;margin-top:4rem;
+  padding-top:3rem;border-top:1px solid var(--border-subtle);
+}
+.hero-stat{text-align:center}
+.hero-stat-value{
+  font-size:2rem;font-weight:800;
+  background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-stat-label{font-size:.8rem;color:var(--text-muted);margin-top:.25rem;text-transform:uppercase;letter-spacing:1px}
+
+/* ========== SECTIONS ========== */
+.section{padding:6rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{
+  font-family:var(--font-mono);font-size:.8rem;font-weight:600;
+  color:var(--accent-cyan);text-transform:uppercase;letter-spacing:2px;
+  margin-bottom:.75rem;
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;
+  margin-bottom:1rem;
+}
+.section-subtitle{color:var(--text-secondary);font-size:1.05rem;max-width:600px;margin-bottom:3rem}
+
+/* ========== ABOUT ========== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-text p{color:var(--text-secondary);margin-bottom:1.25rem;font-size:1rem}
+.about-text p strong{color:var(--text-primary);font-weight:600}
+.about-highlights{display:flex;flex-direction:column;gap:1rem}
+.highlight-card{
+  padding:1.25rem 1.5rem;border-radius:var(--radius);
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  backdrop-filter:blur(10px);transition:all .3s;
+}
+.highlight-card:hover{border-color:var(--border-hover);transform:translateX(4px)}
+.highlight-card-icon{font-size:1.5rem;margin-bottom:.5rem}
+.highlight-card-title{font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+.highlight-card-desc{font-size:.85rem;color:var(--text-muted)}
+
+/* ========== EXPERIENCE ========== */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--accent-cyan),var(--accent-purple),transparent);
+}
+.timeline-item{position:relative;margin-bottom:3rem;padding-left:2rem}
+.timeline-item::before{
+  content:'';position:absolute;left:-2rem;top:.5rem;width:12px;height:12px;
+  border-radius:50%;background:var(--bg-primary);
+  border:2px solid var(--accent-cyan);z-index:1;
+}
+.timeline-item.active::before{
+  background:var(--accent-cyan);
+  box-shadow:0 0 15px rgba(0,212,255,0.5);
+}
+.timeline-header{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.timeline-company{font-size:1.3rem;font-weight:700}
+.timeline-role{
+  font-family:var(--font-mono);font-size:.8rem;
+  color:var(--accent-purple);
+  padding:.2rem .75rem;border-radius:50px;
+  background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);
+}
+.timeline-meta{display:flex;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.timeline-meta span{font-size:.85rem;color:var(--text-muted);display:flex;align-items:center;gap:.35rem}
+.timeline-bullets{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.timeline-bullets li{
+  font-size:.92rem;color:var(--text-secondary);padding-left:1.25rem;position:relative;
+}
+.timeline-bullets li::before{
+  content:'▸';position:absolute;left:0;color:var(--accent-cyan);font-weight:700;
+}
+.timeline-tech{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.timeline-tech span{
+  font-family:var(--font-mono);font-size:.7rem;font-weight:500;
+  padding:.3rem .7rem;border-radius:4px;
+  background:rgba(0,212,255,0.06);border:1px solid rgba(0,212,255,0.15);
+  color:var(--accent-cyan);
+}
+
+/* ========== PROJECTS ========== */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+.project-card{
+  padding:2rem;border-radius:var(--radius-lg);
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  backdrop-filter:blur(10px);transition:all .4s;position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--gradient-primary);opacity:0;transition:opacity .3s;
+}
+.project-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:var(--shadow-card)}
+.project-card:hover::before{opacity:1}
+.project-icon{
+  width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.25rem;
+}
+.project-icon.llm{background:rgba(139,92,246,0.12);color:var(--accent-purple)}
+.project-icon.vision{background:rgba(0,212,255,0.12);color:var(--accent-cyan)}
+.project-icon.edge{background:rgba(16,185,129,0.12);color:var(--accent-green)}
+.project-icon.infra{background:rgba(59,130,246,0.12);color:var(--accent-blue)}
+.project-icon.medical{background:rgba(245,158,11,0.12);color:var(--accent-orange)}
+.project-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.5rem}
+.project-card p{font-size:.88rem;color:var(--text-secondary);margin-bottom:1.25rem;line-height:1.7}
+.project-metrics{display:flex;gap:1.5rem;margin-bottom:1rem}
+.project-metric{text-align:left}
+.project-metric-value{font-family:var(--font-mono);font-size:1rem;font-weight:700;color:var(--accent-cyan)}
+.project-metric-label{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.project-tags span{
+  font-family:var(--font-mono);font-size:.65rem;
+  padding:.2rem .55rem;border-radius:3px;
+  background:rgba(255,255,255,0.04);color:var(--text-muted);
+}
+
+/* ========== SKILLS ========== */
+.skills-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.skill-category{
+  padding:2rem;border-radius:var(--radius-lg);
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  backdrop-filter:blur(10px);
+}
+.skill-category-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.skill-category-icon{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;
+}
+.skill-category-title{font-weight:700;font-size:1rem}
+.skill-items{display:flex;flex-direction:column;gap:1rem}
+.skill-item{display:flex;flex-direction:column;gap:.35rem}
+.skill-item-header{display:flex;justify-content:space-between;align-items:center}
+.skill-item-name{font-size:.85rem;font-weight:500}
+.skill-item-level{font-family:var(--font-mono);font-size:.7rem;color:var(--text-muted)}
+.skill-bar{height:4px;border-radius:2px;background:rgba(255,255,255,0.06);overflow:hidden}
+.skill-bar-fill{
+  height:100%;border-radius:2px;
+  background:var(--gradient-primary);
+  width:0;transition:width 1.2s cubic-bezier(.25,.46,.45,.94);
+}
+
+/* ========== PUBLICATIONS ========== */
+.publications-list{display:flex;flex-direction:column;gap:1.25rem}
+.pub-card{
+  padding:1.5rem 2rem;border-radius:var(--radius);
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  backdrop-filter:blur(10px);transition:all .3s;
+}
+.pub-card:hover{border-color:var(--border-hover)}
+.pub-type{
+  font-family:var(--font-mono);font-size:.7rem;font-weight:600;
+  color:var(--accent-purple);text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:.5rem;
+}
+.pub-card h3{font-size:1rem;font-weight:600;margin-bottom:.5rem;line-height:1.5}
+.pub-venue{font-size:.85rem;color:var(--text-muted);font-style:italic}
+
+/* ========== ACHIEVEMENTS ========== */
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.achievement-card{
+  padding:1.5rem;border-radius:var(--radius);
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  display:flex;gap:1rem;align-items:flex-start;transition:all .3s;
+}
+.achievement-card:hover{border-color:rgba(245,158,11,0.3)}
+.achievement-icon{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(245,158,11,0.1);color:var(--accent-orange);font-size:1.2rem;
+}
+.achievement-card h4{font-size:.92rem;font-weight:600;margin-bottom:.25rem}
+.achievement-card p{font-size:.8rem;color:var(--text-muted)}
+
+/* ========== CONTACT ========== */
+.contact-section{background:var(--bg-secondary);border-top:1px solid var(--border-subtle)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-info h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
+.contact-info p{color:var(--text-secondary);margin-bottom:2rem;line-height:1.8}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;
+  border-radius:var(--radius);background:var(--bg-card);
+  border:1px solid var(--border-subtle);transition:all .3s;color:var(--text-secondary);
+}
+.contact-link:hover{border-color:var(--border-hover);color:var(--text-primary);transform:translateX(4px)}
+.contact-link-icon{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,212,255,0.08);color:var(--accent-cyan);font-size:1.1rem;flex-shrink:0;
+}
+.contact-link-text{font-size:.9rem;font-weight:500}
+.contact-terminal{
+  padding:2rem;border-radius:var(--radius-lg);
+  background:#0d0d14;border:1px solid var(--border-subtle);
+  font-family:var(--font-mono);overflow:hidden;
+}
+.terminal-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border-subtle)}
+.terminal-dot{width:10px;height:10px;border-radius:50%}
+.terminal-dot.red{background:#ff5f57}
+.terminal-dot.yellow{background:#febc2e}
+.terminal-dot.green{background:#28c840}
+.terminal-title{font-size:.75rem;color:var(--text-muted);margin-left:.75rem}
+.terminal-line{margin-bottom:.5rem;font-size:.82rem;line-height:1.6}
+.terminal-prompt{color:var(--accent-green)}
+.terminal-cmd{color:var(--text-primary)}
+.terminal-output{color:var(--text-muted)}
+.terminal-highlight{color:var(--accent-cyan)}
+
+/* ========== FOOTER ========== */
+.footer{
+  padding:2rem;text-align:center;
+  border-top:1px solid var(--border-subtle);
+}
+.footer p{font-size:.8rem;color:var(--text-muted)}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(10,10,15,0.98);flex-direction:column;
+    align-items:center;justify-content:center;gap:2rem;z-index:999;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1.2rem}
+  .nav-toggle{display:block;z-index:1000}
+  .hero-stats{flex-direction:column;gap:1.5rem;align-items:center}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .skills-categories{grid-template-columns:1fr}
+  .achievements-grid{grid-template-columns:1fr}
+  .section{padding:4rem 1.25rem}
+  .hero{padding:5rem 1.25rem 3rem}
+  .timeline{padding-left:1.5rem}
+  .timeline-item{padding-left:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">RD<span style="color:var(--accent-cyan)">.</span>dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+      <li><a href="#systems" onclick="closeNav()">Systems</a></li>
+      <li><a href="#skills" onclick="closeNav()">Skills</a></li>
+      <li><a href="#publications" onclick="closeNav()">Research</a></li>
+      <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Building Production AI Systems
+    </div>
+    <h1 class="hero-name">
+      <span class="gradient">Rishabh</span><br>Dhenkawat
+    </h1>
+    <div class="hero-title">
+      <span id="typed-text"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      Founding Engineer architecting production-grade multimodal AI systems — from LLM pipelines and RAG architectures to edge-deployed computer vision on surgical robots and assistive devices.
+    </p>
+    <div class="hero-actions">
+      <a href="#systems" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        View Production Systems
+      </a>
+      <a href="#contact" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get In Touch
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="5">0</div>
+        <div class="hero-stat-label">Years in AI/ML</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="50">0</div>
+        <div class="hero-stat-label">Devices Deployed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="3">0</div>
+        <div class="hero-stat-label">Published Papers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value" data-count="80" data-suffix="ms">0</div>
+        <div class="hero-stat-label">Inference Latency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">About</div>
+    <h2 class="section-title reveal">Engineering Intelligence<br>at the Edge and Cloud</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a <strong>Founding Engineer at Oculosense AI Devices</strong> where I architect end-to-end
+          multimodal AI systems that bridge the gap between cutting-edge LLMs and real-world deployment.
+          My work spans the full stack — from fine-tuning transformer models and building RAG pipelines
+          to deploying optimized inference on NVIDIA Jetson and Raspberry Pi hardware.
+        </p>
+        <p>
+          Previously at <strong>Stryker</strong>, I developed high-performance C++ systems powering the
+          <strong>Mako Surgical Robot</strong> — building 3D mesh reconstruction libraries, AI-driven anatomical
+          segmentation, and real-time surgical imaging pipelines that reduced data import latency by 35%.
+        </p>
+        <p>
+          I hold a <strong>Dual Degree (B.Tech + M.Tech) in Computer Science</strong> from NIT Hamirpur
+          with a GPA of 8.7/10. My research spans medical imaging AI, attention-based deep learning for
+          X-ray analysis, and transfer learning for cancer identification.
+        </p>
+      </div>
+      <div class="about-highlights reveal reveal-delay-2">
+        <div class="highlight-card">
+          <div class="highlight-card-icon">&#9889;</div>
+          <div class="highlight-card-title">Sub-80ms Inference</div>
+          <div class="highlight-card-desc">Optimized transformer models with quantization, ONNX, and TensorRT for real-time edge AI</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-card-icon">&#129302;</div>
+          <div class="highlight-card-title">Surgical Robotics</div>
+          <div class="highlight-card-desc">Built AI pipelines for the Mako Surgical Robot at Stryker — 3D mesh reconstruction and navigation</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-card-icon">&#128640;</div>
+          <div class="highlight-card-title">50+ Production Devices</div>
+          <div class="highlight-card-desc">Deployed AI-powered assistive devices with government DST grant funding</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-card-icon">&#128218;</div>
+          <div class="highlight-card-title">ISO/IEC Compliant</div>
+          <div class="highlight-card-desc">Validated AI systems under ISO 13485, IEC 62304, and ISO 14971 for regulated environments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience" style="background:var(--bg-secondary)">
+  <div class="section-inner">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-title reveal">Where I've Built<br>Production AI</h2>
+    <p class="section-subtitle reveal">From surgical robots to edge-deployed assistive devices — building systems that operate in the real world.</p>
+
+    <div class="timeline">
+      <div class="timeline-item active reveal">
+        <div class="timeline-header">
+          <span class="timeline-company">Oculosense AI Devices</span>
+          <span class="timeline-role">Founding Engineer</span>
+        </div>
+        <div class="timeline-meta">
+          <span>&#128205; Delhi, India</span>
+          <span>&#128197; July 2020 — Present</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Architected production-grade multimodal AI systems integrating LLMs (GPT-4, Claude, Llama), computer vision, and OCR for real-time perception on edge devices and cloud infrastructure</li>
+          <li>Designed scalable backend microservices with FastAPI/Flask and Docker, powering LLM-driven APIs and AI content generation pipelines for multimodal inference</li>
+          <li>Fine-tuned transformer models with quantization, ONNX Runtime, and TensorRT — achieving &lt;80ms inference latency on GPU-accelerated embedded hardware</li>
+          <li>Built RAG pipelines and vector-based semantic search systems with embedding models and vector databases for contextual knowledge retrieval</li>
+          <li>Designed distributed AI processing workflows and async task-queue architectures for large-scale multimodal workloads across GPU infrastructure</li>
+          <li>Led production deployment of 50+ AI-powered devices, securing ₹5L government DST grant for assistive AI technologies</li>
+        </ul>
+        <div class="timeline-tech">
+          <span>GPT-4</span><span>Claude</span><span>Llama</span><span>RAG</span><span>FastAPI</span><span>Docker</span><span>TensorRT</span><span>ONNX</span><span>Jetson</span><span>RPi</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-header">
+          <span class="timeline-company">Stryker</span>
+          <span class="timeline-role">AI / ML Engineer</span>
+        </div>
+        <div class="timeline-meta">
+          <span>&#128205; Gurugram, India</span>
+          <span>&#128197; September 2022 — August 2024</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Developed high-performance C++ systems for robotic-assisted surgery platforms, optimizing real-time data pipelines powering the Mako Surgical Robot</li>
+          <li>Reduced surgical imaging data import latency by 35% via multi-threaded C++ processing pipelines and optimized memory management</li>
+          <li>Co-developed a C++ 3D mesh reconstruction and surface mapping library for anatomical modeling and robotic path planning</li>
+          <li>Built AI-powered 3D anatomical segmentation pipelines, deploying optimized deep learning models via ONNX Runtime and TensorRT on NVIDIA GPUs</li>
+          <li>Implemented LLM-driven pipelines for surgical data summarization and post-operative reporting automation</li>
+        </ul>
+        <div class="timeline-tech">
+          <span>C++</span><span>Python</span><span>ONNX Runtime</span><span>TensorRT</span><span>Kubernetes</span><span>Docker</span><span>3D Mesh</span><span>Medical AI</span>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-header">
+          <span class="timeline-company">PharmEasy</span>
+          <span class="timeline-role">Data Science Engineer</span>
+        </div>
+        <div class="timeline-meta">
+          <span>&#128205; Bengaluru, India</span>
+          <span>&#128197; June 2021 — October 2022</span>
+        </div>
+        <ul class="timeline-bullets">
+          <li>Built product search engines using PyTorch with NLP models including GPT-2, XLNet, and BERT, improving accuracy from 60% to 80%</li>
+          <li>Engineered real-time product data pipelines with data augmentation techniques for effective model training at scale</li>
+        </ul>
+        <div class="timeline-tech">
+          <span>PyTorch</span><span>GPT-2</span><span>BERT</span><span>XLNet</span><span>NLP</span><span>Search</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Production Systems -->
+<section class="section" id="systems">
+  <div class="section-inner">
+    <div class="section-label reveal">Production Systems</div>
+    <h2 class="section-title reveal">Systems I've Designed<br>&amp; Deployed</h2>
+    <p class="section-subtitle reveal">Real production AI — not demos. Each system operates at scale in regulated, high-stakes environments.</p>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-icon llm">&#129504;</div>
+        <h3>Multimodal LLM Inference Platform</h3>
+        <p>End-to-end platform integrating GPT-4, Claude, and Llama-style models with computer vision and OCR for real-time contextual content generation. Deployed across edge devices and cloud infrastructure with sub-80ms latency.</p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <div class="project-metric-value">&lt;80ms</div>
+            <div class="project-metric-label">Latency</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">50+</div>
+            <div class="project-metric-label">Devices</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">3 LLMs</div>
+            <div class="project-metric-label">Integrated</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>GPT-4</span><span>Claude</span><span>Llama</span><span>TensorRT</span><span>ONNX</span><span>FastAPI</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-icon vision">&#128065;</div>
+        <h3>RAG & Semantic Search Engine</h3>
+        <p>Retrieval-augmented generation pipelines with vector-based semantic search, embedding models, and vector databases. Improved contextual accuracy for AI-generated responses across multimodal knowledge bases.</p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <div class="project-metric-value">RAG</div>
+            <div class="project-metric-label">Architecture</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">Vector DB</div>
+            <div class="project-metric-label">Storage</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>Embeddings</span><span>Vector DB</span><span>RAG</span><span>Semantic Search</span><span>Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-icon medical">&#129657;</div>
+        <h3>Mako Surgical Robot AI Stack</h3>
+        <p>High-performance C++ systems for robotic-assisted surgery. 3D mesh reconstruction, anatomical segmentation, and real-time imaging pipelines powering the Mako robot's navigation and implant positioning.</p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <div class="project-metric-value">35%</div>
+            <div class="project-metric-label">Latency Reduction</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">3D</div>
+            <div class="project-metric-label">Mesh Recon</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>C++</span><span>ONNX Runtime</span><span>TensorRT</span><span>3D Segmentation</span><span>NVIDIA GPU</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-icon edge">&#128225;</div>
+        <h3>Edge AI Inference Engine</h3>
+        <p>Optimized transformer inference on NVIDIA Jetson and Raspberry Pi using quantization, model compression, and TensorRT. Powers real-time perception and content generation on resource-constrained hardware.</p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <div class="project-metric-value">Jetson</div>
+            <div class="project-metric-label">Platform</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">RPi</div>
+            <div class="project-metric-label">Edge Deploy</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>NVIDIA Jetson</span><span>Raspberry Pi</span><span>Quantization</span><span>TensorRT</span><span>ONNX</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-icon infra">&#9881;</div>
+        <h3>Distributed AI Processing Pipeline</h3>
+        <p>Asynchronous task-queue architecture supporting large-scale multimodal AI workloads. Containerized microservices with CI/CD, GPU monitoring, and reliability tracking for production observability.</p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <div class="project-metric-value">K8s</div>
+            <div class="project-metric-label">Orchestration</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">GPU</div>
+            <div class="project-metric-label">Accelerated</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Prometheus</span><span>Grafana</span><span>MLOps</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-icon llm">&#128200;</div>
+        <h3>LLM Evaluation & Content QA Framework</h3>
+        <p>Comprehensive evaluation framework measuring AI-generated content quality — authenticity, readability, response coherence, latency, and system performance for continuous LLM output improvement.</p>
+        <div class="project-metrics">
+          <div class="project-metric">
+            <div class="project-metric-value">Multi</div>
+            <div class="project-metric-label">Metric Eval</div>
+          </div>
+          <div class="project-metric">
+            <div class="project-metric-value">Prod</div>
+            <div class="project-metric-label">Grade QA</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span>LLM Eval</span><span>Prompt Eng</span><span>Few-shot</span><span>Analytics</span><span>Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills" style="background:var(--bg-secondary)">
+  <div class="section-inner">
+    <div class="section-label reveal">Technical Skills</div>
+    <h2 class="section-title reveal">Full-Stack AI<br>Engineering</h2>
+    <p class="section-subtitle reveal">Deep expertise across the ML lifecycle — from research and training to optimization and production deployment.</p>
+
+    <div class="skills-categories">
+      <div class="skill-category reveal">
+        <div class="skill-category-header">
+          <div class="skill-category-icon" style="background:rgba(139,92,246,0.12);color:var(--accent-purple)">&#129504;</div>
+          <div class="skill-category-title">LLMs & Generative AI</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">GPT-4 / Claude / Llama</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">RAG & Vector Search</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Prompt Engineering & Few-shot</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="93"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Fine-tuning & Adapters</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">LLM Evaluation & QA</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-category-header">
+          <div class="skill-category-icon" style="background:rgba(0,212,255,0.12);color:var(--accent-cyan)">&#128064;</div>
+          <div class="skill-category-title">ML / Deep Learning</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">PyTorch</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">TensorFlow / Keras</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Computer Vision (OpenCV, YOLO)</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">NLP (BERT, GPT-2, XLNet)</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">3D Segmentation & Mesh</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-category-header">
+          <div class="skill-category-icon" style="background:rgba(16,185,129,0.12);color:var(--accent-green)">&#9889;</div>
+          <div class="skill-category-title">Optimization & Edge</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">ONNX Runtime</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="93"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">TensorRT</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Quantization & Pruning</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">NVIDIA Jetson / RPi</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">CoreML / OpenVINO</span><span class="skill-item-level">Intermediate</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="70"></div></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-category-header">
+          <div class="skill-category-icon" style="background:rgba(59,130,246,0.12);color:var(--accent-blue)">&#9729;</div>
+          <div class="skill-category-title">Infrastructure & DevOps</div>
+        </div>
+        <div class="skill-items">
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Docker / Kubernetes</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">AWS / Azure / GCP</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">CI/CD & MLOps</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Prometheus / Grafana</span><span class="skill-item-level">Advanced</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div></div>
+          <div class="skill-item"><div class="skill-item-header"><span class="skill-item-name">Python / C++ / SQL</span><span class="skill-item-level">Expert</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section class="section" id="publications">
+  <div class="section-inner">
+    <div class="section-label reveal">Research</div>
+    <h2 class="section-title reveal">Published<br>Research</h2>
+    <p class="section-subtitle reveal">Peer-reviewed contributions in medical imaging AI, attention mechanisms, and transfer learning.</p>
+
+    <div class="publications-list">
+      <div class="pub-card reveal">
+        <div class="pub-type">Conference Paper</div>
+        <h3>Ovarian Cancer Identification using Transfer Learning</h3>
+        <div class="pub-venue">International Conference on Artificial Intelligence, Blockchain, Computing and Security (ICABCS-2023)</div>
+      </div>
+      <div class="pub-card reveal reveal-delay-1">
+        <div class="pub-type">Book Chapter — Springer</div>
+        <h3>Attention-based Deep Learning Approach for Semantic Analysis of Chest X-ray Images Modality</h3>
+        <div class="pub-venue">Role of Data-Intensive Distributed Computing Systems in Designing Data Solutions, Springer</div>
+      </div>
+      <div class="pub-card reveal reveal-delay-2">
+        <div class="pub-type">Conference Paper</div>
+        <h3>Semantic Analysis of Chest X-ray using an Attention-based CNN Technique</h3>
+        <div class="pub-venue">International Conference on Advanced Computing and Software Engineering (ICACSE 2021)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section class="section" id="achievements" style="background:var(--bg-secondary)">
+  <div class="section-inner">
+    <div class="section-label reveal">Achievements</div>
+    <h2 class="section-title reveal">Recognition &<br>Awards</h2>
+
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">&#127942;</div>
+        <div>
+          <h4>Smart India Hackathon 2020</h4>
+          <p>National winner under AICTE — India's largest hackathon</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-1">
+        <div class="achievement-icon">&#127942;</div>
+        <div>
+          <h4>Lost Vote India Challenge</h4>
+          <p>Winner among 3,000 teams — organized by GitHub, IBM & Times of India</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-2">
+        <div class="achievement-icon">&#127942;</div>
+        <div>
+          <h4>HackOverFlow — Chandigarh University</h4>
+          <p>Winner for Drishti — AI-powered assistive technology</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-3">
+        <div class="achievement-icon">&#127942;</div>
+        <div>
+          <h4>Electrothon & KPIT Sparkle Top 100</h4>
+          <p>Winner at NIT Hamirpur; selected in top 100 among 4,000 teams</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="achievement-icon">&#128176;</div>
+        <div>
+          <h4>DST Government Innovation Grant</h4>
+          <p>Secured ₹5L funding from Dept. of Science & Technology for assistive AI</p>
+        </div>
+      </div>
+      <div class="achievement-card reveal reveal-delay-1">
+        <div class="achievement-icon">&#127891;</div>
+        <div>
+          <h4>NIT Hamirpur — Dual Degree</h4>
+          <p>B.Tech + M.Tech in Computer Science — GPA 8.7/10</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">Contact</div>
+    <h2 class="section-title reveal">Let's Build<br>Something Together</h2>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Open to Opportunities</h3>
+        <p>
+          I'm interested in senior roles at companies pushing the boundaries of
+          generative AI, LLM infrastructure, and production ML systems.
+          Whether it's scaling LLM pipelines, building edge AI, or architecting
+          multimodal systems — let's talk.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:rdhenkawat@gmail.com" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <span class="contact-link-text">rdhenkawat@gmail.com</span>
+          </a>
+          <a href="tel:+919882144203" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <span class="contact-link-text">+91 98821 44203</span>
+          </a>
+          <a href="https://linkedin.com/in/rishabh-dhenkawat" target="_blank" class="contact-link">
+            <div class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <span class="contact-link-text">LinkedIn Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-terminal reveal reveal-delay-2">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">rishabh@ai-workstation ~ </span>
+        </div>
+        <div class="terminal-line">
+          <span class="terminal-prompt">$ </span><span class="terminal-cmd">cat profile.json</span>
+        </div>
+        <div class="terminal-line terminal-output">{</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;<span class="terminal-highlight">"name"</span>: "Rishabh Dhenkawat",</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;<span class="terminal-highlight">"role"</span>: "Senior GenAI/LLM Engineer",</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;<span class="terminal-highlight">"focus"</span>: [</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;&nbsp;&nbsp;"Production LLM Systems",</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;&nbsp;&nbsp;"Multimodal AI",</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;&nbsp;&nbsp;"Edge Inference",</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;&nbsp;&nbsp;"Surgical Robotics AI"</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;],</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;<span class="terminal-highlight">"status"</span>: "<span style="color:var(--accent-green)">open_to_work</span>",</div>
+        <div class="terminal-line terminal-output">&nbsp;&nbsp;<span class="terminal-highlight">"inference_latency"</span>: "&lt;80ms"</div>
+        <div class="terminal-line terminal-output">}</div>
+        <div class="terminal-line" style="margin-top:.75rem">
+          <span class="terminal-prompt">$ </span><span class="terminal-cmd">echo $AVAILABILITY</span>
+        </div>
+        <div class="terminal-line"><span style="color:var(--accent-green)">Ready for new challenges</span></div>
+        <div class="terminal-line" style="margin-top:.75rem">
+          <span class="terminal-prompt">$ </span><span class="terminal-cmd" id="terminal-typed"></span><span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2026 Rishabh Dhenkawat. Engineered with precision.</p>
+</footer>
+
+<script>
+// Neural Network Canvas Animation
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const ctx=canvas.getContext('2d');
+  let particles=[];
+  let w,h;
+  const PARTICLE_COUNT=80;
+  const CONNECTION_DIST=150;
+
+  function resize(){
+    w=canvas.width=canvas.offsetWidth;
+    h=canvas.height=canvas.offsetHeight;
+  }
+  window.addEventListener('resize',resize);
+  resize();
+
+  class Particle{
+    constructor(){
+      this.x=Math.random()*w;
+      this.y=Math.random()*h;
+      this.vx=(Math.random()-.5)*.4;
+      this.vy=(Math.random()-.5)*.4;
+      this.r=Math.random()*2+1;
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      if(this.x<0||this.x>w)this.vx*=-1;
+      if(this.y<0||this.y>h)this.vy*=-1;
+    }
+    draw(){
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(0,212,255,0.4)';
+      ctx.fill();
+    }
+  }
+
+  for(let i=0;i<PARTICLE_COUNT;i++)particles.push(new Particle());
+
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<particles.length;i++){
+      particles[i].update();
+      particles[i].draw();
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<CONNECTION_DIST){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=`rgba(0,212,255,${.12*(1-dist/CONNECTION_DIST)})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// Typing Effect
+(function(){
+  const phrases=[
+    'Senior Generative AI Engineer',
+    'LLM Systems Architect',
+    'Production ML Engineer',
+    'Edge AI & Robotics',
+    'Multimodal AI Builder'
+  ];
+  const el=document.getElementById('typed-text');
+  let phraseIdx=0,charIdx=0,isDeleting=false;
+
+  function type(){
+    const current=phrases[phraseIdx];
+    if(isDeleting){
+      el.textContent=current.substring(0,charIdx--);
+      if(charIdx<0){isDeleting=false;phraseIdx=(phraseIdx+1)%phrases.length;setTimeout(type,500);return;}
+      setTimeout(type,30);
+    }else{
+      el.textContent=current.substring(0,charIdx++);
+      if(charIdx>current.length){isDeleting=true;setTimeout(type,2000);return;}
+      setTimeout(type,80);
+    }
+  }
+  type();
+})();
+
+// Terminal typing
+(function(){
+  const text='hire --role="Senior GenAI Engineer"';
+  const el=document.getElementById('terminal-typed');
+  let i=0;
+  function typeTerminal(){
+    if(i<text.length){el.textContent+=text[i++];setTimeout(typeTerminal,100);}
+  }
+  const obs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){typeTerminal();obs.disconnect();}
+  },{threshold:.5});
+  obs.observe(document.getElementById('contact'));
+})();
+
+// Scroll Animations
+(function(){
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+  reveals.forEach(el=>obs.observe(el));
+})();
+
+// Skill Bar Animation
+(function(){
+  const bars=document.querySelectorAll('.skill-bar-fill');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.width=e.target.dataset.width+'%';
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.3});
+  bars.forEach(bar=>obs.observe(bar));
+})();
+
+// Counter Animation
+(function(){
+  const counters=document.querySelectorAll('.hero-stat-value');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const target=parseInt(e.target.dataset.count);
+        const suffix=e.target.dataset.suffix||'';
+        const prefix=e.target.dataset.prefix||'';
+        let current=0;
+        const increment=target/40;
+        const timer=setInterval(()=>{
+          current+=increment;
+          if(current>=target){current=target;clearInterval(timer);}
+          e.target.textContent=prefix+Math.round(current)+suffix+'+';
+        },40);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+  counters.forEach(c=>obs.observe(c));
+})();
+
+// Nav scroll
+(function(){
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',window.scrollY>50);
+  });
+})();
+
+// Mobile nav
+function closeNav(){document.getElementById('navLinks').classList.remove('open');}
+document.getElementById('navToggle').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>
