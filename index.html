@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishabh Dhenkawat — Senior Generative AI / LLM Engineer</title>
+  <meta name="description" content="Senior Generative AI & LLM Engineer specializing in production multimodal AI systems, RAG pipelines, edge AI optimization, and scalable inference infrastructure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">[</span>RD<span class="logo-bracket">]</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="nav-mobile">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#systems">Systems</a>
+      <a href="#stack">Stack</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-tag" data-reveal>
+        <span class="tag-dot"></span>
+        Available for Senior / Staff AI roles
+      </div>
+      <h1 class="hero-name" data-reveal>
+        Rishabh<br /><span class="name-accent">Dhenkawat</span>
+      </h1>
+      <div class="hero-title" data-reveal>
+        <span class="title-prefix">~/role $</span>
+        <span class="typed-text" id="typed"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-bio" data-reveal>
+        Founding Engineer building production-grade <strong>multimodal AI</strong> and <strong>LLM infrastructure</strong>. 
+        From edge devices running at <strong>&lt;80 ms</strong> inference to cloud-scale <strong>RAG pipelines</strong> — I ship AI systems that work in the real world.
+      </p>
+      <div class="hero-stats" data-reveal>
+        <div class="stat">
+          <span class="stat-num">50<span class="stat-plus">+</span></span>
+          <span class="stat-label">Production AI systems deployed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">&lt;80<span class="stat-unit">ms</span></span>
+          <span class="stat-label">Inference latency on edge GPU</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">35<span class="stat-unit">%</span></span>
+          <span class="stat-label">Latency reduction at Stryker</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">₹5L</span>
+          <span class="stat-label">DST Government Grant awarded</span>
+        </div>
+      </div>
+      <div class="hero-actions" data-reveal>
+        <a href="#systems" class="btn-primary">View Production Systems</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal>
+      <div class="terminal-card">
+        <div class="terminal-bar">
+          <span class="t-btn t-red"></span>
+          <span class="t-btn t-yellow"></span>
+          <span class="t-btn t-green"></span>
+          <span class="t-title">ai_pipeline.py</span>
+        </div>
+        <pre class="terminal-code"><code><span class="c-comment"># Production RAG + Inference Pipeline</span>
+<span class="c-kw">from</span> <span class="c-mod">langchain</span> <span class="c-kw">import</span> RAGChain
+<span class="c-kw">from</span> <span class="c-mod">onnxruntime</span> <span class="c-kw">import</span> InferenceSession
+<span class="c-kw">from</span> <span class="c-mod">tensorrt</span> <span class="c-kw">import</span> TRTEngine
+
+<span class="c-comment"># &lt;80ms latency on NVIDIA Jetson</span>
+<span class="c-fn">@torch.inference_mode</span><span class="c-punc">()</span>
+<span class="c-kw">async def</span> <span class="c-fn">infer</span><span class="c-punc">(</span>inputs<span class="c-punc">:</span> MultimodalBatch<span class="c-punc">)</span><span class="c-punc">:</span>
+    embeddings <span class="c-op">=</span> encoder<span class="c-punc">.</span><span class="c-fn">encode</span><span class="c-punc">(</span>inputs<span class="c-punc">.</span>vision<span class="c-punc">)</span>
+    context  <span class="c-op">=</span> <span class="c-kw">await</span> vector_db<span class="c-punc">.</span><span class="c-fn">similarity_search</span><span class="c-punc">(</span>
+        embeddings<span class="c-punc">,</span> top_k<span class="c-op">=</span><span class="c-num">5</span>
+    <span class="c-punc">)</span>
+    <span class="c-kw">return</span> llm<span class="c-punc">.</span><span class="c-fn">generate</span><span class="c-punc">(</span>
+        prompt<span class="c-op">=</span>inputs<span class="c-punc">.</span>query<span class="c-punc">,</span>
+        context<span class="c-op">=</span>context<span class="c-punc">,</span>
+        stream<span class="c-op">=</span><span class="c-kw">True</span>
+    <span class="c-punc">)</span>
+
+<span class="c-comment"># Metrics: p99=78ms | throughput=340 req/s</span></code></pre>
+        <div class="terminal-footer">
+          <span class="tf-dot tf-green"></span>
+          <span>inference ● p99: 78ms ● gpu: 94%</span>
+        </div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down">
+      <span class="scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label" data-reveal>// about</div>
+      <h2 class="section-title" data-reveal>Building AI That Ships to Production</h2>
+      <div class="about-grid">
+        <div class="about-text" data-reveal>
+          <p>
+            I'm a Founding Engineer at <strong>Oculosense AI</strong> where I architect and ship multimodal AI systems that run on everything from cloud GPUs to Raspberry Pis. 
+            With experience spanning <strong>medical robotics AI at Stryker</strong>, large-scale NLP at <strong>PharmEasy</strong>, and early-stage product building at multiple AI startups, 
+            I understand how to take models from research to reliable, monitored production.
+          </p>
+          <p>
+            My work sits at the intersection of <strong>LLM engineering</strong>, <strong>computer vision</strong>, and <strong>systems optimization</strong>. 
+            I care deeply about inference efficiency — quantizing and compiling models with TensorRT and ONNX to hit sub-100ms latency on constrained hardware — 
+            and about building robust evaluation and observability frameworks that keep production AI trustworthy.
+          </p>
+          <p>
+            I hold a <strong>B.Tech + M.Tech in Computer Science</strong> (8.7 GPA) from NIT Hamirpur, 
+            have published research on deep learning for medical imaging, and have built AI systems under the strict compliance requirements of <strong>ISO 13485</strong> and <strong>IEC 62304</strong>.
+          </p>
+          <div class="about-links">
+            <a href="mailto:rdhenkawat@gmail.com" class="about-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+              rdhenkawat@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/rishabh-dhenkawat" target="_blank" rel="noopener" class="about-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn Profile
+            </a>
+          </div>
+        </div>
+        <div class="about-cards" data-reveal>
+          <div class="about-card">
+            <div class="ac-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>LLM & RAG Systems</h3>
+            <p>Production RAG pipelines with vector DBs, embedding models, advanced prompt engineering, and structured output generation.</p>
+          </div>
+          <div class="about-card">
+            <div class="ac-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+            </div>
+            <h3>Edge AI & Optimization</h3>
+            <p>TensorRT, ONNX Runtime, quantization & pruning for &lt;80ms inference on NVIDIA Jetson and embedded GPU hardware.</p>
+          </div>
+          <div class="about-card">
+            <div class="ac-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Multimodal AI</h3>
+            <p>Vision + language pipelines integrating OCR, computer vision, and LLMs for real-time perception and content generation.</p>
+          </div>
+          <div class="about-card">
+            <div class="ac-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3>MLOps & Infrastructure</h3>
+            <p>Docker, Kubernetes, CI/CD, Prometheus/Grafana monitoring for production AI deployments. ISO 13485 / IEC 62304 compliance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label" data-reveal>// experience</div>
+      <h2 class="section-title" data-reveal>Where I've Built Production AI</h2>
+      <div class="timeline">
+
+        <!-- Oculosense -->
+        <div class="timeline-item" data-reveal>
+          <div class="tl-line">
+            <div class="tl-dot current"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <div class="tl-meta">
+                <span class="tl-company">Oculosense AI Devices</span>
+                <span class="tl-badge current-badge">Current</span>
+              </div>
+              <span class="tl-period">Jul 2020 – Present · Delhi, India</span>
+            </div>
+            <div class="tl-role">Founding Engineer</div>
+            <p class="tl-summary">
+              Architected end-to-end production AI platform integrating LLMs, computer vision, and OCR for real-time perception on edge devices and cloud. 
+              Secured ₹5L DST government grant and shipped 50+ deployed AI devices.
+            </p>
+            <div class="tl-highlights">
+              <div class="highlight-item">
+                <span class="hi-icon">⚡</span>
+                <span>Multimodal AI pipeline: GPT-4 / Claude / Llama + vision encoder + OCR, end-to-end on NVIDIA Jetson &amp; Raspberry Pi</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">🔍</span>
+                <span>Built production RAG system with vector-based semantic search, embedding models, and structured LLM output generation</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">🚀</span>
+                <span>Achieved &lt;80ms inference latency via TensorRT quantization + ONNX compilation on GPU-accelerated edge hardware</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">📊</span>
+                <span>Built evaluation frameworks measuring content authenticity, readability, response quality, and p99 latency</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">🏗️</span>
+                <span>Microservices architecture with FastAPI, Docker, async task queues — ISO 13485 &amp; IEC 62304 compliant deployment</span>
+              </div>
+            </div>
+            <div class="tl-tags">
+              <span>GPT-4</span><span>Claude</span><span>Llama</span><span>RAG</span><span>TensorRT</span>
+              <span>ONNX</span><span>FastAPI</span><span>NVIDIA Jetson</span><span>Docker</span><span>Vector DB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stryker -->
+        <div class="timeline-item" data-reveal>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <div class="tl-meta">
+                <span class="tl-company">Stryker</span>
+                <span class="tl-badge med-badge">Medical AI</span>
+              </div>
+              <span class="tl-period">Sep 2022 – Aug 2024 · Gurugram, India</span>
+            </div>
+            <div class="tl-role">AI / Machine Learning Engineer</div>
+            <p class="tl-summary">
+              Built high-performance C++ systems and AI pipelines powering the <strong>Mako Surgical Robot</strong> — Stryker's flagship robotic-assisted surgery platform. 
+              Delivered 35% latency reduction in surgical imaging data import.
+            </p>
+            <div class="tl-highlights">
+              <div class="highlight-item">
+                <span class="hi-icon">⚡</span>
+                <span>35% reduction in surgical imaging data import latency via multi-threaded C++ pipelines + optimized memory management</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">🦴</span>
+                <span>Co-developed C++ 3D mesh reconstruction &amp; surface mapping library for anatomical modeling and robotic path planning</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">🧠</span>
+                <span>AI computer vision pipelines for 3D anatomical segmentation — TensorRT + ONNX Runtime on NVIDIA GPU infrastructure</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">📋</span>
+                <span>LLM-driven surgical data summarization &amp; post-operative reporting automation</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">✅</span>
+                <span>Full IEC 62304 &amp; ISO 13485 V&V — software verification, validation, traceability for safety-critical medical AI</span>
+              </div>
+            </div>
+            <div class="tl-tags">
+              <span>C++</span><span>TensorRT</span><span>ONNX</span><span>3D Segmentation</span><span>Kubernetes</span>
+              <span>Python</span><span>Docker</span><span>IEC 62304</span><span>ISO 13485</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PharmEasy -->
+        <div class="timeline-item" data-reveal>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <div class="tl-meta">
+                <span class="tl-company">PharmEasy</span>
+              </div>
+              <span class="tl-period">Jun 2021 – Oct 2022 · Bengaluru, India</span>
+            </div>
+            <div class="tl-role">Data Science Intern</div>
+            <p class="tl-summary">
+              Built and trained NLP-powered product search engines using transformer models, improving search accuracy from 60% to 80%.
+            </p>
+            <div class="tl-highlights">
+              <div class="highlight-item">
+                <span class="hi-icon">🔎</span>
+                <span>Developed product search engines with GPT-2, XLNet, and BERT using PyTorch — accuracy: 60% → 80%</span>
+              </div>
+              <div class="highlight-item">
+                <span class="hi-icon">📦</span>
+                <span>Real-time data pipeline and data augmentation framework for large-scale product catalog training</span>
+              </div>
+            </div>
+            <div class="tl-tags">
+              <span>PyTorch</span><span>BERT</span><span>GPT-2</span><span>XLNet</span><span>NLP</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Early Startups -->
+        <div class="timeline-item" data-reveal>
+          <div class="tl-line">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-header">
+              <div class="tl-meta">
+                <span class="tl-company">SuitableAI · PerspecticoAI · EPIC Knowledge</span>
+              </div>
+              <span class="tl-period">2020 – 2022</span>
+            </div>
+            <div class="tl-role">AI Engineer (Internships)</div>
+            <p class="tl-summary">
+              Across multiple AI startups: built NLP resume parsers, exam fraud detection (YOLO + OpenCV), traffic prediction (LSTM), and product recommendation engines.
+            </p>
+            <div class="tl-tags">
+              <span>Spacy</span><span>YOLOv3</span><span>LSTM</span><span>Flask</span><span>Docker</span><span>AWS EC2</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Production Systems Section -->
+  <section id="systems">
+    <div class="container">
+      <div class="section-label" data-reveal>// production systems</div>
+      <h2 class="section-title" data-reveal>AI Systems Built for the Real World</h2>
+      <p class="section-subtitle" data-reveal>Not demos — deployed, monitored, and serving real users in production environments.</p>
+
+      <div class="systems-grid">
+
+        <!-- System 1 -->
+        <div class="system-card featured" data-reveal>
+          <div class="sys-header">
+            <div class="sys-badge">Featured System</div>
+            <div class="sys-status">
+              <span class="status-dot live"></span>Production
+            </div>
+          </div>
+          <h3 class="sys-title">Multimodal AI Perception Platform</h3>
+          <p class="sys-desc">
+            End-to-end production AI platform for real-time environmental perception on edge devices. Integrates a vision encoder, OCR pipeline, 
+            and LLM (GPT-4/Claude/Llama) to generate structured natural-language descriptions of visual scenes in under 80ms — running on NVIDIA Jetson hardware.
+          </p>
+          <div class="sys-arch">
+            <div class="arch-flow">
+              <div class="arch-node">Camera<br/><small>Vision Input</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node accent">Vision Encoder<br/><small>TensorRT</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node">OCR<br/><small>Text Extract</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node accent">LLM<br/><small>GPT-4/Llama</small></div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node">Output<br/><small>Structured JSON</small></div>
+            </div>
+          </div>
+          <div class="sys-metrics">
+            <div class="metric">
+              <span class="m-val">&lt;80ms</span>
+              <span class="m-label">p99 Latency</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">50+</span>
+              <span class="m-label">Deployed Devices</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">Edge</span>
+              <span class="m-label">NVIDIA Jetson</span>
+            </div>
+          </div>
+          <div class="sys-tags">
+            <span>GPT-4</span><span>TensorRT</span><span>ONNX</span><span>NVIDIA Jetson</span><span>OCR</span><span>FastAPI</span>
+          </div>
+        </div>
+
+        <!-- System 2 -->
+        <div class="system-card" data-reveal>
+          <div class="sys-header">
+            <div class="sys-status">
+              <span class="status-dot live"></span>Production
+            </div>
+          </div>
+          <h3 class="sys-title">RAG Knowledge Retrieval Engine</h3>
+          <p class="sys-desc">
+            Production RAG pipeline for contextual AI content generation. Embeds domain knowledge into vector databases, 
+            retrieves semantically relevant context, and feeds structured prompts to LLMs for accurate, grounded responses.
+          </p>
+          <div class="sys-metrics">
+            <div class="metric">
+              <span class="m-val">Top-5</span>
+              <span class="m-label">Context Retrieval</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">+40%</span>
+              <span class="m-label">Response Accuracy</span>
+            </div>
+          </div>
+          <div class="sys-tags">
+            <span>LangChain</span><span>Vector DB</span><span>Embeddings</span><span>RAG</span><span>Semantic Search</span>
+          </div>
+        </div>
+
+        <!-- System 3 -->
+        <div class="system-card" data-reveal>
+          <div class="sys-header">
+            <div class="sys-badge med">Medical AI</div>
+            <div class="sys-status">
+              <span class="status-dot live"></span>Clinical
+            </div>
+          </div>
+          <h3 class="sys-title">Surgical Robot AI Pipeline (Mako)</h3>
+          <p class="sys-desc">
+            AI-powered computer vision and C++ systems for Stryker's Mako robotic surgery platform. 
+            Includes 3D mesh reconstruction, anatomical segmentation, and real-time intraoperative imaging — fully IEC 62304 compliant.
+          </p>
+          <div class="sys-metrics">
+            <div class="metric">
+              <span class="m-val">35%</span>
+              <span class="m-label">Latency Reduction</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">IEC 62304</span>
+              <span class="m-label">Compliance</span>
+            </div>
+          </div>
+          <div class="sys-tags">
+            <span>C++</span><span>TensorRT</span><span>3D Segmentation</span><span>ONNX</span><span>Kubernetes</span>
+          </div>
+        </div>
+
+        <!-- System 4 -->
+        <div class="system-card" data-reveal>
+          <div class="sys-header">
+            <div class="sys-status">
+              <span class="status-dot live"></span>Production
+            </div>
+          </div>
+          <h3 class="sys-title">AI Content Generation Pipeline</h3>
+          <p class="sys-desc">
+            Scalable microservices-based LLM content pipeline with advanced prompt engineering, few-shot learning, 
+            domain-specific adapters, and async task queues for high-throughput multimodal AI generation workloads.
+          </p>
+          <div class="sys-metrics">
+            <div class="metric">
+              <span class="m-val">340</span>
+              <span class="m-label">Req/s Throughput</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">Async</span>
+              <span class="m-label">Task Queue</span>
+            </div>
+          </div>
+          <div class="sys-tags">
+            <span>FastAPI</span><span>Celery</span><span>Prompt Eng.</span><span>Few-shot</span><span>Docker</span><span>Redis</span>
+          </div>
+        </div>
+
+        <!-- System 5 -->
+        <div class="system-card" data-reveal>
+          <div class="sys-header">
+            <div class="sys-status">
+              <span class="status-dot live"></span>Production
+            </div>
+          </div>
+          <h3 class="sys-title">AI Evaluation & Observability Framework</h3>
+          <p class="sys-desc">
+            End-to-end monitoring platform for production LLM systems — measuring content authenticity, readability scores, 
+            response quality metrics, p99 latency, and GPU utilization. Real-time dashboards with automated alerting.
+          </p>
+          <div class="sys-metrics">
+            <div class="metric">
+              <span class="m-val">Real-time</span>
+              <span class="m-label">Model Monitoring</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">Grafana</span>
+              <span class="m-label">Dashboards</span>
+            </div>
+          </div>
+          <div class="sys-tags">
+            <span>Prometheus</span><span>Grafana</span><span>MLOps</span><span>LLM Eval</span><span>Observability</span>
+          </div>
+        </div>
+
+        <!-- System 6 -->
+        <div class="system-card" data-reveal>
+          <div class="sys-header">
+            <div class="sys-badge research">Academic</div>
+          </div>
+          <h3 class="sys-title">Assistive AI Device — Drishti</h3>
+          <p class="sys-desc">
+            Award-winning assistive AI system for visually impaired users. Winner of Electrothon at NIT Hamirpur, 
+            top-100 in KPIT Sparkle (4000 teams), and HackOverFlow. Real-time multimodal perception on embedded hardware.
+          </p>
+          <div class="sys-metrics">
+            <div class="metric">
+              <span class="m-val">3×</span>
+              <span class="m-label">Hackathon Winner</span>
+            </div>
+            <div class="metric">
+              <span class="m-val">Top 100</span>
+              <span class="m-label">KPIT Sparkle</span>
+            </div>
+          </div>
+          <div class="sys-tags">
+            <span>Raspberry Pi</span><span>OpenCV</span><span>PyTorch</span><span>Edge AI</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Stack Section -->
+  <section id="stack">
+    <div class="container">
+      <div class="section-label" data-reveal>// technical stack</div>
+      <h2 class="section-title" data-reveal>Tools I Trust in Production</h2>
+
+      <div class="stack-grid">
+
+        <div class="stack-category" data-reveal>
+          <div class="sc-header">
+            <div class="sc-icon">🧠</div>
+            <h3>LLMs & Generative AI</h3>
+          </div>
+          <div class="sc-items">
+            <div class="sc-item expert"><span>GPT-4 / o1</span><div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div></div>
+            <div class="sc-item expert"><span>Claude 3.x</span><div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div></div>
+            <div class="sc-item expert"><span>Llama / OSS LLMs</span><div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div></div>
+            <div class="sc-item expert"><span>LangChain / LlamaIndex</span><div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div></div>
+            <div class="sc-item"><span>Prompt Engineering</span><div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div></div>
+            <div class="sc-item"><span>Fine-tuning (LoRA/PEFT)</span><div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="stack-category" data-reveal>
+          <div class="sc-header">
+            <div class="sc-icon">⚡</div>
+            <h3>Inference & Optimization</h3>
+          </div>
+          <div class="sc-items">
+            <div class="sc-item expert"><span>TensorRT</span><div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div></div>
+            <div class="sc-item expert"><span>ONNX Runtime</span><div class="skill-bar"><div class="skill-fill" style="--w:93%"></div></div></div>
+            <div class="sc-item"><span>Quantization (INT8/FP16)</span><div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div></div>
+            <div class="sc-item"><span>CoreML / OpenVINO</span><div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div></div>
+            <div class="sc-item"><span>Model Pruning</span><div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div></div>
+            <div class="sc-item"><span>vLLM / TGI</span><div class="skill-bar"><div class="skill-fill" style="--w:78%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="stack-category" data-reveal>
+          <div class="sc-header">
+            <div class="sc-icon">👁️</div>
+            <h3>Computer Vision</h3>
+          </div>
+          <div class="sc-items">
+            <div class="sc-item expert"><span>PyTorch / TorchVision</span><div class="skill-bar"><div class="skill-fill" style="--w:94%"></div></div></div>
+            <div class="sc-item expert"><span>OpenCV</span><div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div></div>
+            <div class="sc-item"><span>YOLO (v3–v8)</span><div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div></div>
+            <div class="sc-item"><span>3D Segmentation</span><div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div></div>
+            <div class="sc-item"><span>OCR Pipelines</span><div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="stack-category" data-reveal>
+          <div class="sc-header">
+            <div class="sc-icon">🏗️</div>
+            <h3>Infrastructure & MLOps</h3>
+          </div>
+          <div class="sc-items">
+            <div class="sc-item expert"><span>Docker / Docker Compose</span><div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div></div>
+            <div class="sc-item expert"><span>Kubernetes</span><div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div></div>
+            <div class="sc-item"><span>FastAPI / Flask</span><div class="skill-bar"><div class="skill-fill" style="--w:93%"></div></div></div>
+            <div class="sc-item"><span>CI/CD Pipelines</span><div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div></div>
+            <div class="sc-item"><span>Prometheus / Grafana</span><div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div></div>
+            <div class="sc-item"><span>AWS / GCP / Azure</span><div class="skill-bar"><div class="skill-fill" style="--w:83%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="stack-category" data-reveal>
+          <div class="sc-header">
+            <div class="sc-icon">💻</div>
+            <h3>Languages</h3>
+          </div>
+          <div class="sc-items">
+            <div class="sc-item expert"><span>Python</span><div class="skill-bar"><div class="skill-fill" style="--w:97%"></div></div></div>
+            <div class="sc-item expert"><span>C++</span><div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div></div>
+            <div class="sc-item"><span>SQL</span><div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div></div>
+            <div class="sc-item"><span>C</span><div class="skill-bar"><div class="skill-fill" style="--w:78%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="stack-category" data-reveal>
+          <div class="sc-header">
+            <div class="sc-icon">🔬</div>
+            <h3>Edge & Embedded AI</h3>
+          </div>
+          <div class="sc-items">
+            <div class="sc-item expert"><span>NVIDIA Jetson</span><div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div></div>
+            <div class="sc-item expert"><span>Raspberry Pi</span><div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div></div>
+            <div class="sc-item"><span>iOS / Android AI SDKs</span><div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div></div>
+            <div class="sc-item"><span>Embedded C++</span><div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Section -->
+  <section id="research">
+    <div class="container">
+      <div class="section-label" data-reveal>// research & publications</div>
+      <h2 class="section-title" data-reveal>Peer-Reviewed Research</h2>
+
+      <div class="research-grid">
+        <div class="paper-card" data-reveal>
+          <div class="paper-venue">
+            <span class="venue-tag">ICABCS 2023</span>
+            <span class="paper-year">2023</span>
+          </div>
+          <h3 class="paper-title">Ovarian Cancer Identification using Transfer Learning</h3>
+          <p class="paper-desc">
+            Applied transfer learning techniques to automated ovarian cancer detection from medical imaging, 
+            contributing to AI-assisted diagnostic systems for oncology.
+          </p>
+          <div class="paper-meta">
+            <span>International Conference on AI, Blockchain, Computing & Security</span>
+            <span class="paper-id">Paper ID: 505</span>
+          </div>
+        </div>
+
+        <div class="paper-card" data-reveal>
+          <div class="paper-venue">
+            <span class="venue-tag">Springer</span>
+            <span class="paper-year">2022</span>
+          </div>
+          <h3 class="paper-title">Attention-based Deep Learning for Semantic Analysis of Chest X-ray Images</h3>
+          <p class="paper-desc">
+            Developed attention mechanism-enhanced CNN architecture for semantic analysis of chest X-ray modalities, 
+            published as a Springer Book Chapter in distributed computing systems for data solutions.
+          </p>
+          <div class="paper-meta">
+            <span>Role of Data-Intensive Distributed Computing Systems in Designing Data Solutions</span>
+          </div>
+        </div>
+
+        <div class="paper-card" data-reveal>
+          <div class="paper-venue">
+            <span class="venue-tag">ICACSE 2021</span>
+            <span class="paper-year">2021</span>
+          </div>
+          <h3 class="paper-title">Semantic Analysis of Chest X-ray using Attention-based CNN</h3>
+          <p class="paper-desc">
+            Novel attention-based convolutional neural network technique for semantic understanding and classification 
+            of chest X-ray imaging datasets, presented at ICACSE 2021.
+          </p>
+          <div class="paper-meta">
+            <span>International Conference on Advanced Computing and Software Engineering</span>
+            <span class="paper-id">ID: ICACSE-29</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="section-label" style="margin-top: 5rem;" data-reveal>// achievements</div>
+      <h2 class="section-title" data-reveal>Recognition & Awards</h2>
+      <div class="awards-grid">
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🏆</div>
+          <div class="award-content">
+            <h4>Smart India Hackathon 2020</h4>
+            <p>Winner — AICTE National Level</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🥇</div>
+          <div class="award-content">
+            <h4>Lost Vote India Challenge</h4>
+            <p>Winner among 3,000 teams — GitHub, IBM, Times of India</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🥇</div>
+          <div class="award-content">
+            <h4>HackOverFlow — Drishti</h4>
+            <p>Winner at Chandigarh University</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🥇</div>
+          <div class="award-content">
+            <h4>Electrothon — NIT Hamirpur</h4>
+            <p>Winner + Top 100 in KPIT Sparkle (4,000 teams)</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🏅</div>
+          <div class="award-content">
+            <h4>Best Technical Team — Hack 4.0</h4>
+            <p>Quad Bot project recognition</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">💰</div>
+          <div class="award-content">
+            <h4>DST Government Grant — ₹5 Lakh</h4>
+            <p>Department of Science &amp; Technology innovation funding for assistive AI</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🎓</div>
+          <div class="award-content">
+            <h4>NIT Hamirpur — 8.7 GPA</h4>
+            <p>B.Tech + M.Tech Dual Degree in Computer Science</p>
+          </div>
+        </div>
+        <div class="award-card" data-reveal>
+          <div class="award-icon">🏢</div>
+          <div class="award-content">
+            <h4>Incubation Cohort</h4>
+            <p>Toronto Business Development Centre, Canada</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-inner" data-reveal>
+        <div class="section-label">// contact</div>
+        <h2 class="contact-title">Let's Build Something<br /><span class="name-accent">Production-Ready</span></h2>
+        <p class="contact-desc">
+          I'm open to Senior / Staff Generative AI Engineer roles at AI-first companies and research labs. 
+          Whether you're building LLM infrastructure, multimodal systems, or edge AI — let's talk.
+        </p>
+        <div class="contact-actions">
+          <a href="mailto:rdhenkawat@gmail.com" class="btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            rdhenkawat@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/rishabh-dhenkawat" target="_blank" rel="noopener" class="btn-ghost btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="contact-availability">
+          <span class="avail-dot"></span>
+          Available for new opportunities
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo"><span class="logo-bracket">[</span>RD<span class="logo-bracket">]</span></span>
+        <span class="footer-copy">Rishabh Dhenkawat · Senior Generative AI Engineer · 2026</span>
+        <span class="footer-built">Built with precision and purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
